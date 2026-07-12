@@ -11,11 +11,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import com.dgmltn.worldclock.design.NightBackground
 import com.dgmltn.worldclock.design.WcPreview
 import com.dgmltn.worldclock.design.component.fadeInOut
 import com.dgmltn.worldclock.domain.City

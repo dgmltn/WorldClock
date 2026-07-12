@@ -1,5 +1,6 @@
 package com.dgmltn.worldclock.ui.screen.citylist
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
@@ -70,6 +71,13 @@ fun Search(
 
     var query by rememberSaveable { mutableStateOf("") }
 
+    // The SearchBar's collapsed surface is wider than the padded SearchTextField inside it, so
+    // it must stay transparent until expansion, when the suggestions panel needs a backdrop.
+    val containerColor by animateColorAsState(
+        targetValue = if (expanded) MaterialTheme.colorScheme.background else Color.Transparent,
+        label = "searchBarContainer",
+    )
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -92,7 +100,7 @@ fun Search(
                 )
             },
             colors = SearchBarDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = containerColor,
                 dividerColor = Color.Transparent
             ),
             expanded = expanded,
