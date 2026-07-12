@@ -19,5 +19,11 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "World Clock"
-include(":app")
+rootProject.name = "WorldClock"
+
+include(":domain")
+include(":data")
+include(":design")
+include(":ui")
+include(":app-android")
+include(":app-ios")

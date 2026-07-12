@@ -4,6 +4,31 @@ A simple world clock application that displays the current time in various citie
 It uses open-meteo to find city coordinates and Mapbox to display a static map with markers for each 
 city. It uses Kastro to calculate current day/night for each city.
 
+Built with Kotlin Multiplatform + Compose Multiplatform, targeting Android and iOS.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the module layout.
+
+## Building
+
+Android:
+
+```sh
+./gradlew :app-android:assembleDebug
+```
+
+iOS (requires [XcodeGen](https://github.com/yonaskolb/XcodeGen)):
+
+```sh
+cd app-ios && xcodegen generate && open WorldClock.xcodeproj
+```
+
+Tests:
+
+```sh
+./gradlew :domain:jvmTest :data:jvmTest :ui:testAndroidHostTest
+```
+
+Both app targets need the `MAPBOX_ACCESS_TOKEN` Gradle property (see below).
+
 ## Design
 
 Shamelessly uses the awesome design by Omar Faizan, which can be found 
