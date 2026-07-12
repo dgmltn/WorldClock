@@ -7,12 +7,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.dgmltn.worldclock.design.NightBackground
 import com.dgmltn.worldclock.design.WcPreview
 import com.dgmltn.worldclock.design.component.fadeInOut
 import com.dgmltn.worldclock.domain.City
@@ -42,7 +45,11 @@ fun CityListScreen(
             contentPadding = PaddingValues(top = topBarHeight, bottom = bottomBarHeight),
             modifier = Modifier
                 .fillMaxSize()
-                .fadeInOut(topBarHeight, bottomNavBarHeight + 24.dp)
+                .fadeInOut(
+                    topHeight = topBarHeight,
+                    bottomHeight = bottomNavBarHeight + 24.dp,
+                    color = MaterialTheme.colorScheme.background
+                )
         ) {
             itemsIndexed(items = cities, key = { i, city -> city.id }) { i, city ->
                 DismissableCityListItem(
@@ -70,7 +77,7 @@ fun CityListScreen(
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun Preview_CityListScreen() {
     WcPreview {
@@ -86,7 +93,7 @@ private fun Preview_CityListScreen() {
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun Preview_CityListScreen_SingleCity() {
     WcPreview {
