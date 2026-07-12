@@ -1,35 +1,21 @@
 package com.dgmltn.worldclock.ui.screen.citylist
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,15 +29,13 @@ import com.dgmltn.worldclock.domain.RelativeDay
 import com.dgmltn.worldclock.domain.isDay
 import com.dgmltn.worldclock.domain.relativeDay
 import com.dgmltn.worldclock.ui.component.DigitalClock
-import com.dgmltn.worldclock.ui.resources.Delete_Clock
+import com.dgmltn.worldclock.ui.component.SwipeActionRow
+import com.dgmltn.worldclock.ui.component.deleteAction
 import com.dgmltn.worldclock.ui.resources.Res
 import com.dgmltn.worldclock.ui.resources.Today
 import com.dgmltn.worldclock.ui.resources.Tomorrow
 import com.dgmltn.worldclock.ui.resources.Yesterday
-import com.dgmltn.worldclock.ui.resources.ic_trash_outline
-import com.dgmltn.worldclock.ui.resources.ic_trash_outline_open
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 val RelativeDay.label: StringResource
@@ -88,75 +72,17 @@ fun DismissableCityListItem(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val hapticFeedback = LocalHapticFeedback.current
-    val positionThreshold = with(LocalDensity.current) { 96.dp.toPx() }
-    var composableWidth by remember { mutableIntStateOf(0) }
-    var hasReachedThreshold by remember { mutableStateOf(false) }
-
-    val dismissState = rememberSwipeToDismissBoxState(
-        confirmValueChange = {
-            if (it != SwipeToDismissBoxValue.Settled && hasReachedThreshold) {
-                onDismiss()
-                true
-            } else {
-                false
-            }
-        },
-        positionalThreshold = { positionThreshold }
-    )
-
-    LaunchedEffect(dismissState.progress) {
-        val distance = dismissState.progress * composableWidth
-        val next = distance > positionThreshold && composableWidth != 0 && dismissState.targetValue != SwipeToDismissBoxValue.Settled
-        if (next != hasReachedThreshold) {
-            hasReachedThreshold = next
-            if (next) {
-                hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-            }
-        }
+    val delete = deleteAction(onDismiss)
+    SwipeActionRow(
+        startToEnd = delete,
+        endToStart = delete,
+        modifier = modifier,
+    ) {
+        CityListItem(
+            city = city,
+            modifier = Modifier.background(LocalColorPalette.current.background)
+        )
     }
-
-    SwipeToDismissBox(
-        state = dismissState,
-        modifier = modifier
-            .onSizeChanged { composableWidth = it.width },
-        backgroundContent = {
-            val res = if (hasReachedThreshold) Res.drawable.ic_trash_outline_open else Res.drawable.ic_trash_outline
-            if (dismissState.dismissDirection == SwipeToDismissBoxValue.StartToEnd) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Red)
-                ) {
-                    Icon(
-                        painter = painterResource(res),
-                        contentDescription = stringResource(Res.string.Delete_Clock),
-                        modifier = Modifier
-                            .padding(horizontal = 30.dp)
-                            .size(36.dp)
-                            .align(Alignment.CenterStart),
-                    )
-                }
-            } else if (dismissState.dismissDirection == SwipeToDismissBoxValue.EndToStart) {
-                Box(modifier = Modifier.fillMaxSize().background(Color.Red)) {
-                    Icon(
-                        painter = painterResource(res),
-                        contentDescription = stringResource(Res.string.Delete_Clock),
-                        modifier = Modifier
-                            .padding(horizontal = 30.dp)
-                            .size(36.dp)
-                            .align(Alignment.CenterEnd),
-                    )
-                }
-            }
-        },
-        content = {
-            CityListItem(
-                city = city,
-                modifier = Modifier.background(LocalColorPalette.current.background)
-            )
-        },
-    )
 }
 
 @Composable
