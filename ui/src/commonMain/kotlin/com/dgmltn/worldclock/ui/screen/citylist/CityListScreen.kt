@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.dgmltn.worldclock.design.WcPreview
 import com.dgmltn.worldclock.design.component.fadeInOut
@@ -26,7 +25,6 @@ fun CityListScreen(
     onClickSuggestion: (City) -> Unit,
     onQueryChange: (String) -> Unit,
     onDeleteCity: (City) -> Unit,
-    mapUrlFor: (City, IntSize) -> String,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier
 ) {
@@ -67,7 +65,6 @@ fun CityListScreen(
             suggestions = suggestions,
             onQueryChange = onQueryChange,
             onClick = onClickSuggestion,
-            mapUrlFor = mapUrlFor,
             contentPadding = contentPadding,
             modifier = Modifier
                 .align(Alignment.TopCenter),
@@ -85,7 +82,6 @@ private fun Preview_CityListScreen() {
             onClickSuggestion = {},
             onQueryChange = {},
             onDeleteCity = {},
-            mapUrlFor = { _, _ -> "" },
             contentPadding = PaddingValues(top = 24.dp),
         )
     }
@@ -101,7 +97,6 @@ private fun Preview_CityListScreen_SingleCity() {
             onClickSuggestion = {},
             onQueryChange = {},
             onDeleteCity = {},
-            mapUrlFor = { _, _ -> "" },
             contentPadding = PaddingValues(top = 24.dp),
         )
     }

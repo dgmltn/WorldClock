@@ -27,17 +27,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import com.dgmltn.worldclock.design.LocalColorPalette
 import com.dgmltn.worldclock.design.WcPreview
 import com.dgmltn.worldclock.design.component.AnalogClockMini
 import com.dgmltn.worldclock.domain.City
 import com.dgmltn.worldclock.domain.isDay
+import com.dgmltn.worldclock.ui.component.WorldMapThumbnail
 import com.dgmltn.worldclock.ui.resources.Add_Clock
 import com.dgmltn.worldclock.ui.resources.Res
 import com.dgmltn.worldclock.ui.resources.ic_minus_circle
@@ -50,7 +50,6 @@ import org.jetbrains.compose.resources.stringResource
 fun SearchResultItem(
     city: City,
     onClick: () -> Unit,
-    mapUrl: (IntSize) -> String,
     modifier: Modifier = Modifier,
 ) {
     var isExpanded by remember { mutableStateOf(false) }
@@ -93,18 +92,17 @@ fun SearchResultItem(
             }
         }
         AnimatedVisibility(isExpanded) {
-            var imageSize by remember { mutableStateOf(IntSize(0, 0)) }
             Column {
                 // Map
-                AsyncImage(
-                    model = mapUrl(imageSize),
-                    contentDescription = "Map of ${city.name}",
+                WorldMapThumbnail(
+                    latitude = city.latitude,
+                    longitude = city.longitude,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp)
                         .aspectRatio(2f)
-                        .onSizeChanged { imageSize = it }
                         .clip(RoundedCornerShape(16.dp))
+                        .semantics { contentDescription = "Map of ${city.name}" }
                 )
                 // Button to add to clock
                 Button(
@@ -143,7 +141,6 @@ private fun Preview_SearchResultItem() {
                 longitude = -74.0060
             ),
             onClick = {},
-            mapUrl = { "" },
         )
     }
 }

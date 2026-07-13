@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dgmltn.worldclock.design.WcPreview
@@ -62,7 +61,6 @@ fun WorldClockGlobalNav(vm: MainViewModel = koinViewModel()) {
         onQueryChange = vm::updateQuery,
         onAddCity = vm::addCity,
         onDeleteCity = vm::deleteCity,
-        mapUrlFor = { city, size -> vm.mapUrl(city, size.width, size.height) },
     )
 }
 
@@ -72,7 +70,6 @@ fun WorldClockGlobalNav(
     onQueryChange: (String) -> Unit,
     onAddCity: (City) -> Unit,
     onDeleteCity: (City) -> Unit,
-    mapUrlFor: (City, IntSize) -> String,
 ) {
     var selectedTab by remember { mutableStateOf<BottomTab>(ClockTab) }
 
@@ -119,7 +116,6 @@ fun WorldClockGlobalNav(
                 onClickSuggestion = onAddCity,
                 onQueryChange = onQueryChange,
                 onDeleteCity = onDeleteCity,
-                mapUrlFor = mapUrlFor,
                 contentPadding = contentPadding,
             )
             SettingsTab -> SettingsScreen(
@@ -144,7 +140,6 @@ private fun Preview_WorldClockGlobalNav() {
             onQueryChange = {},
             onAddCity = {},
             onDeleteCity = {},
-            mapUrlFor = { _, _ -> "" },
         )
     }
 }
@@ -158,7 +153,6 @@ private fun Preview_WorldClockGlobalNav_Empty() {
             onQueryChange = {},
             onAddCity = {},
             onDeleteCity = {},
-            mapUrlFor = { _, _ -> "" },
         )
     }
 }

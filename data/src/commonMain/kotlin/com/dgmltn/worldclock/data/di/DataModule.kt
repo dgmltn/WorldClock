@@ -4,11 +4,9 @@ import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.dgmltn.worldclock.data.CityRepositoryImplRoom
 import com.dgmltn.worldclock.data.GeocoderRepositoryImplOpenMeteo
-import com.dgmltn.worldclock.data.MapboxStaticMapUrlProvider
 import com.dgmltn.worldclock.data.WorldClockDatabase
 import com.dgmltn.worldclock.domain.CityRepository
 import com.dgmltn.worldclock.domain.GeocoderRepository
-import com.dgmltn.worldclock.domain.StaticMapUrlProvider
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -37,7 +35,6 @@ val dataModule = module {
     // Repositories
     single<GeocoderRepository> { GeocoderRepositoryImplOpenMeteo(get()) }
     single<CityRepository> { CityRepositoryImplRoom(get()) }
-    single<StaticMapUrlProvider> { MapboxStaticMapUrlProvider() }
 
     // Utility
     single<HttpClient> {

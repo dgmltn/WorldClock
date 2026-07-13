@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.dgmltn.worldclock.design.LocalColorPalette
 import com.dgmltn.worldclock.design.WcPreview
@@ -63,7 +62,6 @@ fun Search(
     suggestions: List<City>,
     onQueryChange: (String) -> Unit,
     onClick: (City) -> Unit,
-    mapUrlFor: (City, IntSize) -> String,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -120,7 +118,6 @@ fun Search(
                             query = ""
                             expanded = false
                         },
-                        mapUrl = { size -> mapUrlFor(city, size) },
                         modifier = Modifier
                             .padding(horizontal = 24.dp, vertical = 12.dp)
                     )
@@ -197,7 +194,6 @@ private fun Preview_Search() {
                 suggestions = ALL_CITIES.filter { it.name.contains(query, ignoreCase = true) }
             },
             onClick = {},
-            mapUrlFor = { _, _ -> "" },
             contentPadding = PaddingValues(top = 24.dp)
         )
     }

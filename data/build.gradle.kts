@@ -61,32 +61,3 @@ dependencies {
     add("kspIosSimulatorArm64", libs.room3.compiler)
     add("kspJvm", libs.room3.compiler)
 }
-
-// Generates MapboxConfig.kt from the MAPBOX_ACCESS_TOKEN Gradle property so the token never
-// lives in source. See README.md for setup.
-val generateMapboxConfig = tasks.register("generateMapboxConfig") {
-    val tokenProvider = providers.gradleProperty("MAPBOX_ACCESS_TOKEN")
-    val outDir = layout.buildDirectory.dir("generated/mapbox/kotlin")
-    inputs.property("token", tokenProvider).optional(true)
-    outputs.dir(outDir)
-    doLast {
-        val token = tokenProvider.orNull?.takeIf { it.isNotBlank() }
-            ?: error("MAPBOX_ACCESS_TOKEN is not set. See README.md for instructions.")
-        val file = outDir.get().file("com/dgmltn/worldclock/data/MapboxConfig.kt").asFile
-        file.parentFile.mkdirs()
-        file.writeText(
-            """
-            |package com.dgmltn.worldclock.data
-            |
-            |internal object MapboxConfig {
-            |    const val ACCESS_TOKEN = "$token"
-            |}
-            |
-            """.trimMargin()
-        )
-    }
-}
-
-kotlin.sourceSets.commonMain {
-    kotlin.srcDir(generateMapboxConfig)
-}

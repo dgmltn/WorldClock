@@ -1,8 +1,9 @@
 # World Clock
 
 A simple world clock application that displays the current time in various cities around the world.
-It uses open-meteo to find city coordinates and Mapbox to display a static map with markers for each 
-city. It uses Kastro to calculate current day/night for each city.
+It uses open-meteo to find city coordinates and a bundled offline world map (rendered from Natural
+Earth data) to display each city's location. It uses Kastro to calculate current day/night for
+each city.
 
 Built with Kotlin Multiplatform + Compose Multiplatform, targeting Android and iOS.
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the module layout.
@@ -26,8 +27,6 @@ Tests:
 ```sh
 ./gradlew :domain:jvmTest :data:jvmTest :ui:testAndroidHostTest
 ```
-
-Both app targets need the `MAPBOX_ACCESS_TOKEN` Gradle property (see below).
 
 ## Design
 
@@ -65,19 +64,27 @@ and administrative divisions:
 }
 ```
 
-### Mapbox Mapping API
+### World map
 
-World Clock uses Mapbox Static Map API to display a static map with markers for each city.
+The map thumbnail shown for each search result is rendered fully offline — no API, no access
+token. `WorldMapThumbnail` (in the `ui` module) crops a bundled Web Mercator world image
+around the city and draws a pin on it.
 
-To use Mapbox, you need to sign up for an account and obtain an access token.
+The bundled images (`world_map.png` and `world_map_timezones.png` in
+`ui/src/commonMain/composeResources/drawable/`) are white-on-transparent masks — land polygons
+and timezone boundary lines — generated from public-domain
+[Natural Earth](https://www.naturalearthdata.com/) data. Colors are applied at draw time from
+the app theme, so restyling never requires regenerating the images. If the world changes
+(a new island, a redrawn coastline, a moved timezone boundary), regenerate them at release
+time with:
 
-Store your Mapbox Access Token in your environment as described
-[here](https://docs.mapbox.com/help/troubleshooting/private-access-token-android-and-ios/#non-git-option).
+```sh
+pip install pillow   # one-time
+python3 scripts/generate_world_map.py
+```
 
-Mapbox Static Map API here:
-
-https://docs.mapbox.com/api/maps/static-images/
-https://console.mapbox.com/studio/styles/jesterwrestler/cmcu29qe2006001r47g1k3n4d/edit/#11/40.73/-74
+Clock arithmetic itself never needs a regen — UTC offsets and DST rules come from the
+platform's tzdata via kotlinx-datetime; the bundled lines are cosmetic.
 
 ### Sun position API
 

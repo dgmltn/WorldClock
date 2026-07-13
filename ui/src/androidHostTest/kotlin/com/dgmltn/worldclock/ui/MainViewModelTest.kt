@@ -4,7 +4,6 @@ import com.dgmltn.worldclock.domain.ALL_CITIES
 import com.dgmltn.worldclock.domain.City
 import com.dgmltn.worldclock.domain.CityRepository
 import com.dgmltn.worldclock.domain.GeocoderRepository
-import com.dgmltn.worldclock.domain.StaticMapUrlProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -39,16 +38,11 @@ private class FakeGeocoderRepository : GeocoderRepository {
         ALL_CITIES.filter { it.name.contains(name, ignoreCase = true) }.take(limit)
 }
 
-private class FakeMapUrlProvider : StaticMapUrlProvider {
-    override fun url(latitude: Double, longitude: Double, widthPx: Int, heightPx: Int) =
-        "map://$latitude,$longitude/${widthPx}x$heightPx"
-}
-
 class MainViewModelTest {
 
     private val repository = FakeCityRepository()
 
-    private fun viewModel() = MainViewModel(FakeGeocoderRepository(), repository, FakeMapUrlProvider())
+    private fun viewModel() = MainViewModel(FakeGeocoderRepository(), repository)
 
     @BeforeTest
     fun setUp() {
@@ -103,12 +97,5 @@ class MainViewModelTest {
             vm.state.first { it.cities.size == 1 }.cities
         }
         assertEquals(listOf("London"), cities.map { it.name })
-    }
-
-    @Test
-    fun `mapUrl delegates to the provider`() = runTest {
-        val vm = viewModel()
-        val tokyo = ALL_CITIES.first { it.name == "Tokyo" }
-        assertEquals("map://35.6762,139.6503/480x240", vm.mapUrl(tokyo, 480, 240))
     }
 }

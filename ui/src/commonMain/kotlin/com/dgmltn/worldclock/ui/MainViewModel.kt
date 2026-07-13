@@ -6,7 +6,6 @@ import com.dgmltn.worldclock.domain.ALL_CITIES
 import com.dgmltn.worldclock.domain.City
 import com.dgmltn.worldclock.domain.CityRepository
 import com.dgmltn.worldclock.domain.GeocoderRepository
-import com.dgmltn.worldclock.domain.StaticMapUrlProvider
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,7 +32,6 @@ data class MainUiState(
 class MainViewModel(
     private val geocoder: GeocoderRepository,
     private val cityRepository: CityRepository,
-    private val mapUrlProvider: StaticMapUrlProvider,
 ) : ViewModel() {
 
     private val cityQueryText = MutableStateFlow("")
@@ -86,7 +84,4 @@ class MainViewModel(
             cityRepository.removeCity(city.id)
         }
     }
-
-    fun mapUrl(city: City, widthPx: Int, heightPx: Int): String =
-        mapUrlProvider.url(city.latitude, city.longitude, widthPx, heightPx)
 }
