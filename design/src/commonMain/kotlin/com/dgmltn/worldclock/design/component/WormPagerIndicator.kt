@@ -40,6 +40,9 @@ fun WormPagerIndicator(
 ) {
     require(selectedScale >= 1f)
 
+    // Nothing to indicate with a single (or no) page.
+    if (count <= 1) return
+
     val widgetWidth: Dp = (radius * 2f * count) + (spacing * (count - 1)) + (radius * (selectedScale - 1f) * 2)
     val widgetHeight: Dp = radius * 2f * selectedScale
 
@@ -122,5 +125,19 @@ private fun Preview_WormPagerIndicator() {
                 }
             }
         }
+    }
+}
+
+@Preview
+@Composable
+private fun Preview_WormPagerIndicator_SinglePage() {
+    WcPreview {
+        // Renders nothing: a single page has no need for an indicator.
+        WormPagerIndicator(
+            count = 1,
+            currentPage = 0,
+            pageOffset = 0f,
+            modifier = Modifier.height(24.dp)
+        )
     }
 }
