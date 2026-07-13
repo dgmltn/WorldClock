@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dgmltn.worldclock.design.WcPreview
 import com.dgmltn.worldclock.domain.currentLocalTime
-import com.dgmltn.worldclock.ui.util.formatWithSystemDefault
+import com.dgmltn.worldclock.ui.util.formatWithSettings
 import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
@@ -57,7 +57,7 @@ fun DigitalClock(
     autoSize: TextAutoSize? = null,
 ) {
     Text(
-        text = localTime.formatWithSystemDefault(),
+        text = localTime.formatWithSettings(),
         style = style,
         autoSize = autoSize,
         maxLines = if (autoSize != null) 1 else Int.MAX_VALUE,
