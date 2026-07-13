@@ -34,6 +34,9 @@ jb-lifecycle = "2.10.0"
 room3 = "3.0.0"
 sqlite = "2.7.0"
 
+# https://developer.android.com/jetpack/androidx/releases/datastore
+datastore = "1.2.1"
+
 activity-compose = "1.13.0"
 core-ktx = "1.19.0"
 
@@ -74,6 +77,9 @@ ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx
 room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
 room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
+
+# DataStore Preferences (KMP)
+datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 
 # kotlinx
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }

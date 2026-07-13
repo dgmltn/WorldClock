@@ -28,6 +28,7 @@ kotlin {
             api(project(":domain"))
             implementation(libs.room3.runtime)
             implementation(libs.sqlite.bundled)
+            implementation(libs.datastore.preferences)
             implementation(libs.bundles.ktor)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.kermit)
