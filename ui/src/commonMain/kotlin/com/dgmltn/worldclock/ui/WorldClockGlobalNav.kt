@@ -1,5 +1,6 @@
 package com.dgmltn.worldclock.ui
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.BottomAppBar
@@ -12,9 +13,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,6 +37,7 @@ import com.dgmltn.worldclock.ui.resources.ic_tab_list
 import com.dgmltn.worldclock.ui.resources.ic_tab_settings
 import com.dgmltn.worldclock.ui.screen.citylist.CityListScreen
 import com.dgmltn.worldclock.ui.screen.clock.ClockScreen
+import com.dgmltn.worldclock.ui.screen.clock.DeskClockScreen
 import com.dgmltn.worldclock.ui.screen.settings.SettingsScreen
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -71,15 +74,32 @@ fun WorldClockGlobalNav(
     onAddCity: (City) -> Unit,
     onDeleteCity: (City) -> Unit,
 ) {
-    var selectedTab by remember { mutableStateOf<BottomTab>(ClockTab) }
+    val tabs = listOf(ClockTab, ListTab, SettingsTab)
+    var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
+    var clockPage by rememberSaveable { mutableStateOf(0) }
+
+    val containerSize = LocalWindowInfo.current.containerSize
+    val isLandscape = containerSize.width > containerSize.height
+
+    if (isLandscape) {
+        // Full-screen desk clock: no Scaffold, no tab bar; system bars are
+        // hidden by DeskClockScreen itself.
+        DeskClockScreen(
+            cities = state.cities,
+            initialPage = clockPage,
+            onPageChanged = { clockPage = it },
+            modifier = Modifier.fillMaxSize(),
+        )
+        return
+    }
 
     Scaffold(
         bottomBar = {
             BottomAppBar(
                 containerColor = Color.Transparent,
             ) {
-                listOf(ClockTab, ListTab, SettingsTab).forEach { tab ->
-                    val isSelected = selectedTab == tab
+                tabs.forEach { tab ->
+                    val isSelected = tabs[selectedTabIndex] == tab
                     NavigationBarItem(
                         colors = NavigationBarItemDefaults.colors(
                             indicatorColor = Color.Transparent,
@@ -103,13 +123,13 @@ fun WorldClockGlobalNav(
                             )
                         },
                         selected = isSelected,
-                        onClick = { selectedTab = tab }
+                        onClick = { selectedTabIndex = tabs.indexOf(tab) }
                     )
                 }
             }
         }
     ) { contentPadding ->
-        when (selectedTab) {
+        when (tabs[selectedTabIndex]) {
             ListTab -> CityListScreen(
                 cities = state.cities,
                 suggestions = state.suggestions,
@@ -124,6 +144,8 @@ fun WorldClockGlobalNav(
             )
             else -> ClockScreen(
                 cities = state.cities,
+                initialPage = clockPage,
+                onPageChanged = { clockPage = it },
                 modifier = Modifier
                     .padding(contentPadding)
             )
