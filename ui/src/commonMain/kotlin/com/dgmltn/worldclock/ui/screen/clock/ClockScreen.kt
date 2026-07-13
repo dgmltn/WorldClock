@@ -13,6 +13,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,8 +33,18 @@ import com.dgmltn.worldclock.ui.component.DigitalClock
 fun ClockScreen(
     cities: List<City>,
     modifier: Modifier = Modifier,
+    initialPage: Int = 0,
+    onPageChanged: (Int) -> Unit = {},
 ) {
-    val pagerState = rememberPagerState(pageCount = { cities.size })
+    val pagerState = rememberPagerState(
+        initialPage = initialPage.coerceIn(0, (cities.size - 1).coerceAtLeast(0)),
+        pageCount = { cities.size },
+    )
+
+    val latestOnPageChanged by rememberUpdatedState(onPageChanged)
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.currentPage }.collect { latestOnPageChanged(it) }
+    }
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(verticalArrangement = spacedBy(24.dp)) {
