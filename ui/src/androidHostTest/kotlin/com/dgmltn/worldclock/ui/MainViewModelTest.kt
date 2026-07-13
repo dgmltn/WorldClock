@@ -1,9 +1,13 @@
 package com.dgmltn.worldclock.ui
 
 import com.dgmltn.worldclock.domain.ALL_CITIES
+import com.dgmltn.worldclock.domain.AppSettings
 import com.dgmltn.worldclock.domain.City
 import com.dgmltn.worldclock.domain.CityRepository
 import com.dgmltn.worldclock.domain.GeocoderRepository
+import com.dgmltn.worldclock.domain.SettingsRepository
+import com.dgmltn.worldclock.domain.ThemeSetting
+import com.dgmltn.worldclock.domain.TimeFormatSetting
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -38,11 +42,26 @@ private class FakeGeocoderRepository : GeocoderRepository {
         ALL_CITIES.filter { it.name.contains(name, ignoreCase = true) }.take(limit)
 }
 
+private class FakeSettingsRepository : SettingsRepository {
+    val stored = MutableStateFlow(AppSettings())
+
+    override val settings = stored
+
+    override suspend fun setTimeFormat(value: TimeFormatSetting) {
+        stored.update { it.copy(timeFormat = value) }
+    }
+
+    override suspend fun setTheme(value: ThemeSetting) {
+        stored.update { it.copy(theme = value) }
+    }
+}
+
 class MainViewModelTest {
 
     private val repository = FakeCityRepository()
+    private val settingsRepository = FakeSettingsRepository()
 
-    private fun viewModel() = MainViewModel(FakeGeocoderRepository(), repository)
+    private fun viewModel() = MainViewModel(FakeGeocoderRepository(), repository, settingsRepository)
 
     @BeforeTest
     fun setUp() {
@@ -97,5 +116,40 @@ class MainViewModelTest {
             vm.state.first { it.cities.size == 1 }.cities
         }
         assertEquals(listOf("London"), cities.map { it.name })
+    }
+
+    @Test
+    fun `settings default to SYSTEM`() = runTest {
+        val vm = viewModel()
+        val settings = withTimeout(5_000) {
+            vm.state.first { it.cities.isNotEmpty() }.settings
+        }
+        assertEquals(AppSettings(), settings)
+    }
+
+    @Test
+    fun `setTimeFormat updates state`() = runTest {
+        val vm = viewModel()
+        withTimeout(5_000) { vm.state.first { it.cities.isNotEmpty() } }
+
+        vm.setTimeFormat(TimeFormatSetting.TWENTY_FOUR_HOUR)
+
+        val settings = withTimeout(5_000) {
+            vm.state.first { it.settings.timeFormat == TimeFormatSetting.TWENTY_FOUR_HOUR }.settings
+        }
+        assertEquals(TimeFormatSetting.TWENTY_FOUR_HOUR, settings.timeFormat)
+    }
+
+    @Test
+    fun `setTheme updates state`() = runTest {
+        val vm = viewModel()
+        withTimeout(5_000) { vm.state.first { it.cities.isNotEmpty() } }
+
+        vm.setTheme(ThemeSetting.DARK)
+
+        val settings = withTimeout(5_000) {
+            vm.state.first { it.settings.theme == ThemeSetting.DARK }.settings
+        }
+        assertEquals(ThemeSetting.DARK, settings.theme)
     }
 }
