@@ -14,4 +14,12 @@
     <string name="Search_Cities">Search Cities</string>
     <string name="Add_Clock">Add Clock</string>
     <string name="Delete_Clock">Delete Clock</string>
+    <string name="Twelve_hour">12 hour</string>
+    <string name="Twenty_four_hour">24 hour</string>
+    <string name="System">System</string>
+    <string name="Theme">Theme</string>
+    <string name="Light">Light</string>
+    <string name="Dark">Dark</string>
+    <string name="Version_author">Version %1$s · %2$s</string>
+    <string name="App_icon">App icon</string>
 </resources>

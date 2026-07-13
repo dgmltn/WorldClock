@@ -25,6 +25,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dgmltn.worldclock.design.WcPreview
 import com.dgmltn.worldclock.domain.City
 import com.dgmltn.worldclock.domain.FAVORITE_CITIES
+import com.dgmltn.worldclock.domain.ThemeSetting
+import com.dgmltn.worldclock.domain.TimeFormatSetting
 import com.dgmltn.worldclock.ui.BottomTab.ClockTab
 import com.dgmltn.worldclock.ui.BottomTab.ListTab
 import com.dgmltn.worldclock.ui.BottomTab.SettingsTab
@@ -64,6 +66,8 @@ fun WorldClockGlobalNav(vm: MainViewModel = koinViewModel()) {
         onQueryChange = vm::updateQuery,
         onAddCity = vm::addCity,
         onDeleteCity = vm::deleteCity,
+        onTimeFormatChange = vm::setTimeFormat,
+        onThemeChange = vm::setTheme,
     )
 }
 
@@ -73,6 +77,8 @@ fun WorldClockGlobalNav(
     onQueryChange: (String) -> Unit,
     onAddCity: (City) -> Unit,
     onDeleteCity: (City) -> Unit,
+    onTimeFormatChange: (TimeFormatSetting) -> Unit,
+    onThemeChange: (ThemeSetting) -> Unit,
 ) {
     val tabs = listOf(ClockTab, ListTab, SettingsTab)
     var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
@@ -139,6 +145,9 @@ fun WorldClockGlobalNav(
                 contentPadding = contentPadding,
             )
             SettingsTab -> SettingsScreen(
+                settings = state.settings,
+                onTimeFormatChange = onTimeFormatChange,
+                onThemeChange = onThemeChange,
                 modifier = Modifier
                     .padding(contentPadding)
             )
@@ -162,6 +171,8 @@ private fun Preview_WorldClockGlobalNav() {
             onQueryChange = {},
             onAddCity = {},
             onDeleteCity = {},
+            onTimeFormatChange = {},
+            onThemeChange = {},
         )
     }
 }
@@ -175,6 +186,8 @@ private fun Preview_WorldClockGlobalNav_Empty() {
             onQueryChange = {},
             onAddCity = {},
             onDeleteCity = {},
+            onTimeFormatChange = {},
+            onThemeChange = {},
         )
     }
 }
