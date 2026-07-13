@@ -1,11 +1,15 @@
 package com.dgmltn.worldclock.data.di
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 import com.dgmltn.worldclock.data.WorldClockDatabase
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.darwin.Darwin
 import kotlinx.cinterop.ExperimentalForeignApi
+import okio.Path.Companion.toPath
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import platform.Foundation.NSDocumentDirectory
@@ -19,6 +23,11 @@ actual val platformDataModule: Module = module {
         )
     }
     single<HttpClientEngine> { Darwin.create() }
+    single<DataStore<Preferences>> {
+        PreferenceDataStoreFactory.createWithPath {
+            (documentDirectoryPath() + "/worldclock.preferences_pb").toPath()
+        }
+    }
 }
 
 @OptIn(ExperimentalForeignApi::class)
