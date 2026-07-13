@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +61,7 @@ import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import sv.lib.squircleshape.SquircleShape
 
 private const val AUTHOR = "Doug Melton"
 private const val GITHUB_URL = "https://github.com/dgmltn/WorldClock"
@@ -164,11 +164,11 @@ private fun AboutHeader(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // The splash/launcher presentation: full-color artwork on a white circle.
+        // The splash/launcher presentation: full-color artwork on a white squircle.
         Box(
             modifier = Modifier
                 .size(108.dp)
-                .clip(CircleShape)
+                .clip(SquircleShape())
                 .background(Color.White),
         ) {
             Image(

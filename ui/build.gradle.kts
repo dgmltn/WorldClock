@@ -43,6 +43,7 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.ktor.client.core)
             implementation(libs.kotlinx.datetime)
+            implementation(libs.squircle.shape)
         }
         androidMain.dependencies {
             implementation(libs.androidx.core.ktx)
