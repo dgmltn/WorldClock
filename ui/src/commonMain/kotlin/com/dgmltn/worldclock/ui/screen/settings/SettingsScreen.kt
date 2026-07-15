@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dgmltn.worldclock.design.WcPreview
+import com.dgmltn.worldclock.design.component.SuperellipseShape
 import com.dgmltn.worldclock.domain.AppSettings
 import com.dgmltn.worldclock.domain.ThemeSetting
 import com.dgmltn.worldclock.domain.TimeFormatSetting
@@ -61,7 +62,6 @@ import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import sv.lib.squircleshape.SquircleShape
 
 private const val AUTHOR = "Doug Melton"
 private const val GITHUB_URL = "https://github.com/dgmltn/WorldClock"
@@ -168,7 +168,7 @@ private fun AboutHeader(
         Box(
             modifier = Modifier
                 .size(108.dp)
-                .clip(SquircleShape())
+                .clip(SuperellipseShape())
                 .background(Color.White),
         ) {
             Image(
