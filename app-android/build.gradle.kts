@@ -12,8 +12,23 @@ android {
         applicationId = "com.dgmltn.worldclock"
         minSdk = providers.gradleProperty("worldclock.minSdk").get().toInt()
         targetSdk = providers.gradleProperty("worldclock.targetSdk").get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = providers.gradleProperty("worldclock.versionCode").get().toInt()
+        versionName = providers.gradleProperty("worldclock.versionName").get()
+    }
+
+    // Release signing comes from the environment, which only the release workflow sets. Without
+    // it, release builds come out unsigned.
+    val keystore = providers.environmentVariable("ANDROID_KEYSTORE_FILE").orNull
+    if (keystore != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").get()
+            }
+        }
+        buildTypes { getByName("release") { signingConfig = signingConfigs.getByName("release") } }
     }
 
     buildTypes {

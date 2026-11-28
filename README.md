@@ -97,3 +97,7 @@ https://github.com/yoxjames/Kastro
   * Day/Night timeline
   * 9am/5pm timeline
   * Info for contacts in each city
+
+## Releases
+
+See [RELEASES.md](RELEASES.md) for making a release.

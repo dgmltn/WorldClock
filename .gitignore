@@ -13,3 +13,5 @@ build/
 app-ios/*.xcodeproj
 xcuserdata/
 app-ios/iosApp/Info.plist
+*.jks
+*.keystore
