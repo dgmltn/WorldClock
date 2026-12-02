@@ -155,7 +155,7 @@ fun DeskClockPage(
             )
             Text(
                 text = country,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 color = Color.Gray,
             )
         }

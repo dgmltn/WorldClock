@@ -1,5 +1,6 @@
 package com.dgmltn.worldclock.ui.screen.settings
 
+import com.dgmltn.worldclock.design.component.CapsLabel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,7 +34,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -184,14 +184,14 @@ private fun AboutHeader(
         Spacer(Modifier.height(16.dp))
         Text(
             text = stringResource(Res.string.app_name),
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineLarge,
             textAlign = TextAlign.Center,
         )
         if (versionName.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(Res.string.Version_author, versionName, AUTHOR),
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
             )
         }
@@ -209,10 +209,8 @@ private fun SettingsGroup(
     content: @Composable RowScope.() -> Unit,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        Text(
-            text = label.uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
+        CapsLabel(
+            text = label,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
         )
         Spacer(Modifier.height(8.dp))
@@ -246,8 +244,7 @@ fun SettingsOptionCard(
     ) {
         Text(
             text = caption,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            style = if (selected) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
         )
         if (example != null) {
             Spacer(Modifier.height(4.dp))

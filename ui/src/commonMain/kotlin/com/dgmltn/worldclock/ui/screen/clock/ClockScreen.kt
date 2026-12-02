@@ -95,7 +95,7 @@ fun CityPage(
         )
         Text(
             text = city.country,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = Color.Gray,
         )
     }

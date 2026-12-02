@@ -1,5 +1,6 @@
 package com.dgmltn.worldclock.ui.component
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
@@ -35,13 +36,11 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.worldclock.design.Red
 import com.dgmltn.worldclock.design.WcPreview
 import com.dgmltn.worldclock.ui.resources.Delete_Clock
@@ -164,9 +163,9 @@ fun SwipeActionRow(
             if (isStartToEnd) {
                 Icon(painterResource(icon), action.label, tint = Color.White, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(action.label, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                Text(action.label, color = Color.White, style = MaterialTheme.typography.labelLarge)
             } else {
-                Text(action.label, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                Text(action.label, color = Color.White, style = MaterialTheme.typography.labelLarge)
                 Spacer(Modifier.width(8.dp))
                 Icon(painterResource(icon), action.label, tint = Color.White, modifier = Modifier.size(22.dp))
             }

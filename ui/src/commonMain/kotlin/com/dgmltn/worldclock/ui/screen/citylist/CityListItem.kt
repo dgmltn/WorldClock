@@ -18,10 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.worldclock.design.LocalColorPalette
 import com.dgmltn.worldclock.design.WcPreview
-import com.dgmltn.worldclock.design.aileronFamily
 import com.dgmltn.worldclock.design.component.AnalogClockMini
 import com.dgmltn.worldclock.domain.City
 import com.dgmltn.worldclock.domain.FAVORITE_CITIES
@@ -96,8 +94,7 @@ fun CityListItem(
         headlineContent = {
             Text(
                 text = city.name,
-                fontSize = 24.sp,
-                fontFamily = aileronFamily(),
+                style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(vertical = 8.dp)
             )
         },
@@ -105,7 +102,6 @@ fun CityListItem(
         trailingContent = {
             Text(
                 text = stringResource(relativeDay(city.timeZone).label),
-                fontFamily = aileronFamily(),
             )
         },
         leadingContent = {

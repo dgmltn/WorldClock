@@ -1,5 +1,6 @@
 package com.dgmltn.worldclock.ui.screen.citylist
 
+import com.dgmltn.worldclock.design.component.CapsLabel
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,7 +17,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -29,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dgmltn.worldclock.design.LocalColorPalette
@@ -117,10 +116,7 @@ fun SearchResultItem(
                         contentColor = LocalColorPalette.current.buttonText,
                     )
                 ) {
-                    Text(
-                        text = stringResource(Res.string.Add_Clock).uppercase(),
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = Bold),
-                    )
+                    CapsLabel(stringResource(Res.string.Add_Clock))
                 }
             }
         }
